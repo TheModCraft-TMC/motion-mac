@@ -1,0 +1,109 @@
+/* Keep the camera travel independent of the live section's natural height. */
+.mm-model-track::after {
+  content: "";
+  display: block;
+  height: max(0px, var(--mm-model-scroll-height, 270svh) - 100svh);
+}
+
+.mm-model-stage {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  overflow: clip;
+  isolation: isolate;
+  overflow-anchor: none;
+}
+
+.mm-model-viewport {
+  pointer-events: none;
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+}
+
+.mm-model-viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.mm-model-screen {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 100svh;
+  overflow: clip;
+  visibility: hidden;
+  transform-origin: top left;
+  clip-path: var(--mm-model-screen-clip, none);
+}
+
+.mm-model-screen:not([data-page]) {
+  will-change: transform;
+}
+
+.mm-model-content {
+  height: 100%;
+  display: flow-root;
+}
+
+/* Both gradients share the panel projection and notch mask. */
+.mm-model-glass {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 1;
+}
+
+.mm-model-glass::before,
+.mm-model-glass::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.mm-model-glass::before {
+  background: linear-gradient(165deg, #08102122, #060d1b88 75%, #030711cc);
+  opacity: var(--mm-shade);
+}
+
+.mm-model-glass::after {
+  inset: -50%;
+  background: radial-gradient(ellipse 47% 42%, #eef6ff, #c7defe66 50%, transparent);
+  opacity: var(--mm-shine);
+  transform: var(--mm-glint);
+}
+
+.mm-model-screen[data-page],
+.mm-model-sequence[data-static] .mm-model-screen {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  visibility: visible;
+  overflow: visible;
+  clip-path: none;
+}
+
+.mm-model-screen[data-page] .mm-model-content,
+.mm-model-sequence[data-static] .mm-model-content {
+  height: auto;
+}
+
+.mm-model-sequence[data-static] .mm-model-stage {
+  position: static;
+  min-height: 0;
+  overflow: visible;
+}
+
+.mm-model-sequence[data-static] .mm-model-track::after,
+.mm-model-sequence[data-static] .mm-model-viewport,
+.mm-model-sequence[data-state="error"]:not([data-static]) .mm-model-track {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-model-track::after { display: none; }
+}

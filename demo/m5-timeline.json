@@ -1,0 +1,9 @@
+[
+  { "at": 0, "lid": "closed", "rotation": [0, 0, 0] },
+  { "at": 0.38, "rotation": [0, 360, 0] },
+  { "at": 0.45 },
+  { "at": 0.68, "lid": "open" },
+  { "at": 0.72 },
+  { "at": 0.97, "zoom": 1, "fitScreen": true },
+  { "at": 1 }
+]
