@@ -1,4 +1,4 @@
-name: Verify package and deploy demo
+name: Verify package and deploy demo app
 
 on:
   push:
